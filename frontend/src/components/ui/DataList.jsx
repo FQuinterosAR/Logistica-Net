@@ -20,6 +20,7 @@ function compare(a, b) {
  * minWidth: ancho mínimo en px antes de que aparezca el scroll horizontal
  * dense:    filas más bajas (tablas anidadas)
  * bordered: recuadro con borde y fondo blanco (tablas dentro de un detalle)
+ * headerClassName: fondo y color de texto del encabezado (por defecto el gris de NetSuite)
  */
 export default function DataList({
   columns,
@@ -33,6 +34,7 @@ export default function DataList({
   bordered = false,
   expandLabel = 'Ver detalle',
   defaultSort = null,
+  headerClassName = 'bg-ns-header text-ns-muted',
 }) {
   const [expandedId, setExpandedId] = useState(defaultExpandedId)
   const [sort, setSort] = useState(defaultSort)
@@ -60,7 +62,7 @@ export default function DataList({
     <div className={`overflow-x-auto ${bordered ? 'rounded-[3px] border border-ns-border bg-white' : ''}`}>
       <div style={{ minWidth }}>
         <div
-          className="grid items-center border-b border-ns-border-strong bg-ns-header text-[11px] font-bold uppercase text-ns-muted"
+          className={`grid items-center border-b border-ns-border-strong text-[11px] font-bold uppercase ${headerClassName}`}
           style={gridStyle}
         >
           {columns.map((c) => (

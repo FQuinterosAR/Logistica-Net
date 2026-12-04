@@ -18,7 +18,7 @@ const TABS = [
   { id: 'despachos', label: 'Despachos' },
 ]
 
-const FILTROS_OV_INICIALES = { producto: '', desde: '', hasta: '', cliente: '', ordenVenta: '', subsidiaria: '' }
+const FILTROS_OV_INICIALES = { producto: '', desde: '', hasta: '', cliente: '', ordenVenta: '', subsidiaria: '', estadoComercial: '' }
 const FILTROS_DESPACHOS_INICIALES = { estadoRemito: '', cliente: '', ordenVenta: '', subsidiaria: '', ubicacion: '', usuario: '' }
 
 export default function App() {
@@ -58,9 +58,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white font-ns text-[13px] text-ns-text">
-      {/* Dentro de NetSuite (iframe del Suitelet) el título y la barra los pone NetSuite. Ocupa todo el ancho del iframe. */}
+    <div className=" bg-white font-ns text-[13px] text-ns-text">
       <main className="box-border flex flex-col gap-4 px-4 pt-2 pb-6">
+        <h1 className="m-0 border-b border-ns-border-strong pb-2 text-[20px] font-bold text-ns-navy">Panel de logística</h1>
         {aviso && <Alert variant="success" onClose={() => setAviso(null)}>{aviso}</Alert>}
         {opciones.error && (
           <Alert variant="error" onRetry={opciones.reload}>
@@ -76,6 +76,7 @@ export default function App() {
             clientes={opcionesClientes}
             subsidiarias={opcionesSubsidiarias}
             ordenes={opcionesOrdenes}
+            estadosComerciales={opciones.data?.comercialStatus ?? []}
           />
         ) : (
           <FiltrosDespachos
@@ -95,6 +96,7 @@ export default function App() {
             <AsyncContent loading={ordenesReq.loading} error={ordenesReq.error} onRetry={ordenesReq.reload}>
               <OrdenesVentaList
                 ordenes={ordenesFiltradas}
+                estadosComerciales={opciones.data?.comercialStatus ?? []}
                 onGenerarOrden={(orden, articulos, transportistas) => setModal({ orden, articulos, transportistas })}
               />
             </AsyncContent>

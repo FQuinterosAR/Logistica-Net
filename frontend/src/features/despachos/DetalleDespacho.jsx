@@ -5,6 +5,7 @@ import Spinner from '../../components/ui/Spinner'
 import Alert from '../../components/ui/Alert'
 import AsyncContent from '../../components/ui/AsyncContent'
 import ArticulosDespachoTable from './ArticulosDespachoTable'
+import StockUbicacionesTable from './StockUbicacionesTable'
 import ContactoCliente from './ContactoCliente'
 import { InfoGeneralSection, DatosTransporteSection } from './SeccionesOrdenDespacho'
 import { EstadoRemitoBadge, RemitoLink } from './Remito'
@@ -61,6 +62,7 @@ function FormularioDespacho({ despacho, ubicaciones, onGuardado }) {
   // ...y disponible de la ubicación elegida en el formulario (puede cambiarla).
   const disponibles = useDisponibleUbicaciones({
     ovId: despacho.ovId,
+    despachoId: despacho.id,
     articulos: articulosBase,
     ubicaciones,
     ubicacion: form.ubicacion,
@@ -156,9 +158,22 @@ function FormularioDespacho({ despacho, ubicaciones, onGuardado }) {
           mostrarRestante={editando}
           restanteDinamico
           mostrarDisponible={editando}
-          minWidth={editando ? 760 : 560}
+          minWidth={editando ? 870 : 560}
         />
       </Section>
+      {editando && (
+        <Section title="Ubicaciones" headingLevel={3} compact flush>
+          <p className="m-0 px-3 py-2 text-xs text-ns-muted-2">Stock disponible por depósito</p>
+          <StockUbicacionesTable
+            articulos={articulos}
+            porUbicacion={disponibles.porUbicacion}
+            ubicaciones={disponibles.ubicaciones}
+            cantidades={cantidades}
+            ubicacion={form.ubicacion}
+            cargando={disponibles.cargando}
+          />
+        </Section>
+      )}
 
       <div className="flex items-center justify-end gap-2.5">
         {!editable && <span className="text-xs text-ns-muted-2">Tiene remito vinculado: no se puede editar.</span>}

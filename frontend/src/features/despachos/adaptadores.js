@@ -26,12 +26,20 @@ export function aplanarClientes(clientes) {
   }
 }
 
-/** Número de OV, cliente, subsidiaria y rango de fechas (fechas en YYYY-MM-DD, se comparan como texto). */
-export function filtrarOrdenes(ordenes, { ordenVenta, cliente, subsidiaria, desde, hasta }) {
+/** Subsidiaria Rapeca: solo sus OV tienen estado comercial (el back manda null para el resto). */
+export const RAPECA = '3'
+/** Valor del filtro "Sin estado": OV de Rapeca sin estado comercial. */
+export const SIN_ESTADO = 'sin-estado'
+
+/** Número de OV, cliente, subsidiaria, estado comercial y rango de fechas (fechas en YYYY-MM-DD, se comparan como texto). */
+export function filtrarOrdenes(ordenes, { ordenVenta, cliente, subsidiaria, estadoComercial, desde, hasta }) {
   return ordenes.filter((o) =>
     (!ordenVenta || String(o.id) === ordenVenta) &&
     (!cliente || String(o.clienteId) === cliente) &&
     (!subsidiaria || String(o.subsidiariaId) === subsidiaria) &&
+    (!estadoComercial || (estadoComercial === SIN_ESTADO
+      ? String(o.subsidiariaId) === RAPECA && (o.estadoComercial == null || o.estadoComercial === '')
+      : String(o.estadoComercial) === estadoComercial)) &&
     (!desde || o.fecha >= desde) &&
     (!hasta || o.fecha <= hasta),
   )

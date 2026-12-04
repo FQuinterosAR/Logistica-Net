@@ -33,16 +33,17 @@
   --color-ns-readonly-border: #d0d0d0;
   --color-ns-placeholder: #767676;
 
-  --color-ns-success: #1e6b32;
-  --color-ns-success-bg: #e3f3e6;
-  --color-ns-success-border: #9fd1ab;
-  --color-ns-warning: #8a5a00;
-  --color-ns-warning-bg: #fff4d6;
-  --color-ns-warning-border: #e8c56a;
-  --color-ns-danger: #a12619;
-  --color-ns-danger-bg: #fdecea;
-  --color-ns-danger-border: #f0a9a1;
-  --color-ns-info: #1f4f8a;
+  /* Estados: tonos suaves y parejos entre sí (badges, avisos y tabla de stock). */
+  --color-ns-success: #2b6a45;
+  --color-ns-success-bg: #e4f3ea;
+  --color-ns-success-border: #b5dcc4;
+  --color-ns-warning: #8a6116;
+  --color-ns-warning-bg: #fcf3dc;
+  --color-ns-warning-border: #ecd398;
+  --color-ns-danger: #a1392f;
+  --color-ns-danger-bg: #fbe6e4;
+  --color-ns-danger-border: #efbcb6;
+  --color-ns-info: #1f5ea8;
   --color-ns-info-bg: #e3edf9;
   --color-ns-info-border: #a9c4e8;
 }
